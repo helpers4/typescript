@@ -34,17 +34,3 @@ updates:
       actions-major:
         patterns: ["*"]
         update-types: ["major"]
-
-  - package-ecosystem: "devcontainers"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    labels:
-      - "dependencies"
-    groups:
-      devcontainers:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-      devcontainers-major:
-        patterns: ["*"]
-        update-types: ["major"]
