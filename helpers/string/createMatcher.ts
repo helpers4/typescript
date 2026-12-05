@@ -113,6 +113,6 @@ function fromString(pattern: string, options: MatcherOptions): RegExp {
   try {
     return new RegExp(source, flags);
   } catch (error) {
-    throw new SyntaxError(`createMatcher: invalid regular expression ${JSON.stringify(pattern)}: ${(error as Error).message}`);
+    throw new SyntaxError(`createMatcher: invalid regular expression ${JSON.stringify(pattern)}: ${(error as Error).message}`, { cause: error });
   }
 }
