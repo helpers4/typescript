@@ -30,7 +30,7 @@ export function parsePatternOrRegExp(pattern: string, options: MatchGlobOptions 
     try {
       return new RegExp(literal[1]!, literal[2]);
     } catch (error) {
-      throw new SyntaxError(`parsePatternOrRegExp: invalid regular expression ${JSON.stringify(pattern)}: ${(error as Error).message}`);
+      throw new SyntaxError(`parsePatternOrRegExp: invalid regular expression ${JSON.stringify(pattern)}: ${(error as Error).message}`, { cause: error });
     }
   }
   return globToRegExp(pattern, { caseSensitive: !options.caseInsensitive, extended: options.extended });
