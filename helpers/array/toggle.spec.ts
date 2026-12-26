@@ -9,9 +9,11 @@ import { describe, expect, it } from 'vitest';
 import { toggle } from './toggle';
 
 describe('toggle — property-based', () => {
-  it('toggling twice returns an array with the same elements as the original', () => {
+  it('toggling twice returns an array with the same elements as the original (unique items)', () => {
+    // Unique items only: toggle removes one match at a time, so with duplicates of `item` the
+    // second call removes another one instead of adding it back.
     fc.assert(
-      fc.property(fc.array(fc.integer()), fc.integer(), (arr, item) => {
+      fc.property(fc.uniqueArray(fc.integer()), fc.integer(), (arr, item) => {
         const twice = toggle(toggle(arr, item), item);
         expect(twice.sort()).toEqual(arr.sort());
       }),
