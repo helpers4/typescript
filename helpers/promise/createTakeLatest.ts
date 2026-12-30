@@ -6,7 +6,7 @@
 
 /**
  * What a task given to {@link TakeLatest} knows about its own call.
- * @since next
+ * @since 3.1.13
  */
 export interface LatestCall {
   /** Whether no newer call was made, and {@link TakeLatest.cancel} was not called. */
@@ -20,13 +20,13 @@ export interface LatestCall {
 
 /**
  * How a call ended: with its value, or replaced by a newer one.
- * @since next
+ * @since 3.1.13
  */
 export type LatestResult<T> = { latest: true; value: T } | { latest: false };
 
 /**
  * A runner created by {@link createTakeLatest}.
- * @since next
+ * @since 3.1.13
  */
 export interface TakeLatest {
   /**
@@ -57,7 +57,7 @@ export interface TakeLatest {
  *   });
  *   if (result.latest) show(result.value);
  * });
- * @since next
+ * @since 3.1.13
  */
 export function createTakeLatest(): TakeLatest {
   // The listeners of the current call; a call is the latest as long as its own set is here.

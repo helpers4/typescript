@@ -13,7 +13,7 @@ import { isPlainObject } from '../guard/isPlainObject';
 
 /**
  * Options of {@link extractErrorMessage}.
- * @since next
+ * @since 3.1.13
  */
 export interface ExtractErrorMessageOptions {
     /**
@@ -57,7 +57,7 @@ export function extractErrorMessage(error?: unknown, stringify?: boolean | strin
  * extractErrorMessage(new TypeError('not a number')) // => 'TypeError: not a number'
  * extractErrorMessage(new TypeError('not a number'), { withName: false }) // => 'not a number'
  * extractErrorMessage({}, { fallback: 'Unknown error' }) // => 'Unknown error'
- * @since next
+ * @since 3.1.13
  */
 export function extractErrorMessage(error: unknown, options: ExtractErrorMessageOptions & { fallback: true | string }): string;
 export function extractErrorMessage(error: unknown, options: ExtractErrorMessageOptions): string | undefined;

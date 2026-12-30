@@ -19,7 +19,7 @@
  * @example
  * codeBlock('```\nnested\n```')
  * // => '````\n```\nnested\n```\n````\n'
- * @since next
+ * @since 3.1.13
  */
 export function codeBlock(code: string, language = ''): string {
   let longest = 2;

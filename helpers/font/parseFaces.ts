@@ -8,7 +8,7 @@ import type { FontFaceDescriptor } from './pickClosest';
 
 /**
  * A file listed by the `src` of a `@font-face` rule.
- * @since next
+ * @since 3.1.13
  */
 export interface FontFaceSource {
   /** The address as written, relative to the stylesheet, or a `data:` URL. */
@@ -19,7 +19,7 @@ export interface FontFaceSource {
 
 /**
  * A `@font-face` rule. Its weight, style and stretch are the ones {@link pickClosest} compares.
- * @since next
+ * @since 3.1.13
  */
 export interface FontFaceRule extends FontFaceDescriptor {
   /** The `font-family`, without quotes. */
@@ -161,7 +161,7 @@ function toRule(declarations: ReadonlyMap<string, string>): FontFaceRule | undef
  * }`)
  * // => [{ family: 'Inter', weight: 100, maxWeight: 900, style: 'normal', stretch: 100,
  * //      sources: [{ url: 'inter.woff2', format: 'woff2' }] }]
- * @since next
+ * @since 3.1.13
  */
 export function parseFaces(css: string): FontFaceRule[] {
   const rules: FontFaceRule[] = [];

@@ -31,7 +31,7 @@ function crossOriginHref(url: string | URL): string | undefined {
  * @throws {TypeError} Outside a browser (no `Worker`)
  * @example
  * const worker = createModuleWorker('https://cdn.example.com/lib@1.2.3/worker.mjs');
- * @since next
+ * @since 3.1.13
  */
 export function createModuleWorker(url: string | URL, options: Omit<WorkerOptions, 'type'> = {}): Worker {
   if (typeof globalThis.Worker !== 'function') throw new TypeError('createModuleWorker needs a browser (no Worker constructor)');

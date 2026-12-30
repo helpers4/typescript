@@ -11,7 +11,7 @@ import type { WorkerReply } from './requestWorker';
 
 /**
  * Options of {@link answerWorkerRequests}.
- * @since next
+ * @since 3.1.13
  */
 export interface AnswerWorkerRequestsOptions<Result> {
   /** Lists the parts of a result to move to the page instead of copying them, such as the buffer of a `Uint8Array`. */
@@ -49,7 +49,7 @@ interface WorkerScope {
  *   },
  *   { transfer: (bytes) => [bytes.buffer] },
  * );
- * @since next
+ * @since 3.1.13
  */
 export function answerWorkerRequests<Request, Result, Progress = never>(
   handler: (request: Request, progress: (value: Progress) => void) => Result | Promise<Result>,

@@ -14,7 +14,7 @@ import type { AbortSignalLike } from '../type/AbortSignalLike';
 
 /**
  * An answer made by {@link ServeFolderOptions.respond}.
- * @since next
+ * @since 3.1.13
  */
 export interface FolderResponse {
   body: string | Uint8Array;
@@ -26,7 +26,7 @@ export interface FolderResponse {
 
 /**
  * Options of {@link serveFolder}.
- * @since next
+ * @since 3.1.13
  */
 export interface ServeFolderOptions {
   /** The port. Defaults to `0`: any free one, see {@link FolderServer.origin}. */
@@ -43,7 +43,7 @@ export interface ServeFolderOptions {
 
 /**
  * A server started by {@link serveFolder}.
- * @since next
+ * @since 3.1.13
  */
 export interface FolderServer {
   /** Its address without a slash at the end, such as `'http://127.0.0.1:41873'`. */
@@ -84,7 +84,7 @@ async function readIfFile(path: string): Promise<Uint8Array | undefined> {
  * const site = await serveFolder('dist');
  * await page.goto(`${site.origin}/about`);
  * await site.close();
- * @since next
+ * @since 3.1.13
  */
 export async function serveFolder(root: string, options: ServeFolderOptions = {}): Promise<FolderServer> {
   const { headers, host = '127.0.0.1', port = 0, respond, signal } = options;

@@ -9,6 +9,75 @@ Upgrading a major version? See [MIGRATION.md](MIGRATION.md).
 
 ## [Unreleased]
 
+## [3.1.13] - 2026-12-30
+
+### 🚀 Features
+- **browser**: add decodeImages to wait for an element's images
+- **browser**: add answerWorkerRequests, the worker side
+- **browser**: add createModuleWorker for scripts of another origin
+- **font**: add parseFaces to read @font-face rules
+- **markdown**: add codeBlock, a fence the text cannot close
+- **node**: add readLicenseFiles
+- **node**: add writeFolderAtomic
+- **node**: add serveFolder, a static server for tests
+- **promise**: add createTakeLatest to drop outdated answers
+- **string**: add options to extractErrorMessage
+- **url**: add isSafe to judge the scheme of an untrusted link
+
+### 🐛 Bug Fixes
+- **security**: bump minimatch to 11.0.31 for pnpm audit
+- **security**: bump semver to 7.8.6 for pnpm audit
+- **security**: bump cross-spawn, minimatch and ws for pnpm audit
+- **string**: keep the caught error as cause in regexp syntax errors
+- **url**: resolve relative URLs on the page, not after it
+
+### 🔧 Miscellaneous
+- **CI-CD**: refresh mutation testing incremental baseline
+- **CI-CD**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: drop the orphan devcontainers dependabot ecosystem
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: refresh mutation testing incremental baseline
+- **ci**: align the commit scopes on the common core
+- **deps-dev**: bump the dev-dependencies-major group across 1 directory with 3 updates
+- **deps-dev**: bump vite
+- **deps-dev**: bump the dev-dependencies group across 1 directory with 7 updates
+- **deps-dev**: bump the dev-dependencies group with 7 updates
+- **deps-dev**: bump the dev-dependencies group with 5 updates
+- **deps-dev**: bump the dev-dependencies group with 4 updates
+- **deps-dev**: bump the dev-dependencies group with 5 updates
+- **deps-dev**: bump the dev-dependencies group with 3 updates
+
+### 📝 Documentation
+- **agents**: import AGENTS.md from CLAUDE.md
+
+### ✅ Tests
+- **array**: use unique items in the toggle round-trip property
+
+### 👷 CI/CD
+- **CI-CD**: always run pull request validation
+
+### 📌 Dependencies
+- **deps**: bump codecov/codecov-action
+- **deps**: bump the actions group with 2 updates
+- **deps**: bump the actions group across 1 directory with 2 updates
+- **deps**: bump github/codeql-action/upload-sarif
+- **deps**: bump the actions group with 3 updates
+- **deps**: bump the actions group with 2 updates
+
 ## [3.1.12] - 2026-11-01
 
 ### 🔧 Miscellaneous

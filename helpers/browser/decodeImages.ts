@@ -9,7 +9,7 @@ import type { AbortSignalLike } from '../type/AbortSignalLike';
 
 /**
  * Options of {@link decodeImages}.
- * @since next
+ * @since 3.1.13
  */
 export interface DecodeImagesOptions {
   /** Stops waiting after this many milliseconds, so that one stalled image does not hold the page. No limit by default. */
@@ -35,7 +35,7 @@ export interface DecodeImagesOptions {
  * const screen = renderScreen('checkout');
  * await decodeImages(screen, { timeoutMs: 1000 });
  * container.replaceChildren(screen);
- * @since next
+ * @since 3.1.13
  */
 export function decodeImages(root: Element, options: DecodeImagesOptions = {}): Promise<boolean> {
   const { signal, timeoutMs } = options;

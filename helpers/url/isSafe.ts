@@ -29,7 +29,7 @@ const DEFAULT_SCHEMES = ['http', 'https', 'mailto', 'tel'] as const;
  * isSafe('javascript:alert(1)')       // => false
  * isSafe(' java\nscript:alert(1)')    // => false
  * isSafe('ftp://example.com', ['ftp']) // => true
- * @since next
+ * @since 3.1.13
  */
 export function isSafe(url: string, schemes: readonly string[] = DEFAULT_SCHEMES): boolean {
   // What a browser drops: control characters and spaces at the start, tabs and line breaks anywhere.

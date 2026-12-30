@@ -11,7 +11,7 @@ import { parallelSettle } from '../promise/parallelSettle';
 
 /**
  * Options of {@link writeFolderAtomic}.
- * @since next
+ * @since 3.1.13
  */
 export interface WriteFolderAtomicOptions {
   /** Replaces the folder if it already exists, instead of leaving it as it is. Defaults to `false`. */
@@ -50,7 +50,7 @@ const exists = (path: string): Promise<boolean> => access(path).then(() => true,
  * const files = new Map([['index.json', '{}'], ['layers/0.svg', '<svg/>']]);
  * await writeFolderAtomic('cache/3f2a', files); // => true
  * await writeFolderAtomic('cache/3f2a', files); // => false, it is there already
- * @since next
+ * @since 3.1.13
  */
 export async function writeFolderAtomic(
   dir: string,

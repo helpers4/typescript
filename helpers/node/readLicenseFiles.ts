@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 /**
  * A file found by {@link readLicenseFiles}.
- * @since next
+ * @since 3.1.13
  */
 export interface LicenseFile {
   /** Its path in the folder, with forward slashes, such as `'LICENSE'` or `'LICENSES/MIT.txt'`. */
@@ -33,7 +33,7 @@ const CODE = /\.(?:[cm]?[jt]sx?|json|map|html?|css|rs|py|go|ya?ml|svg|png)$/i;
  * @example
  * await readLicenseFiles('node_modules/typescript')
  * // => [{ name: 'LICENSE.txt', text: 'Apache License...' }]
- * @since next
+ * @since 3.1.13
  */
 export async function readLicenseFiles(dir: string): Promise<LicenseFile[]> {
   const entries = await readdir(dir, { withFileTypes: true });
