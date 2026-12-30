@@ -183,4 +183,23 @@ describe('extractErrorMessage', () => {
     // Even though type is code_error, params lacks required fields
     expect(extractErrorMessage(obj)).toBe("code_error: auth_failed");
   });
+
+  // Options
+  test("should leave out the name of an Error with withName: false", () => {
+    expect(extractErrorMessage(new TypeError("bad"), { withName: false })).toBe("bad");
+    expect(extractErrorMessage({ error: new TypeError("bad") }, { withName: false })).toBe("bad");
+    expect(extractErrorMessage(new TypeError(""), { withName: false })).toBe("TypeError");
+  });
+
+  test("should keep the name of an Error by default with options", () => {
+    expect(extractErrorMessage(new TypeError("bad"), {})).toBe("TypeError: bad");
+    expect(extractErrorMessage(new TypeError("bad"), { withName: true })).toBe("TypeError: bad");
+  });
+
+  test("should use the fallback option when no message is found", () => {
+    expect(extractErrorMessage({ a: 1 }, { fallback: "none" })).toBe("none");
+    expect(extractErrorMessage({ a: 1 }, { fallback: true })).toBe('{"a":1}');
+    expect(extractErrorMessage({ a: 1 }, { withName: false })).toBeUndefined();
+    expect(extractErrorMessage({ error: { a: 1 } }, { fallback: "none" })).toBe("none");
+  });
 });
