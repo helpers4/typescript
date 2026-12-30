@@ -13,7 +13,7 @@ const examples: HelperExamples = {
   examples: [
     {
       title: 'Convert a relative URL to absolute',
-      description: 'Prepends the base URI to a relative path, cleaning duplicate slashes.',
+      description: 'Resolves a URL on the current page, as the browser does for a link, cleaning duplicate slashes.',
       code: `relativeURLToAbsolute('/api/data')
 // => 'http://localhost/api/data' (depends on document.baseURI)`,
       assert: () => {
@@ -31,6 +31,16 @@ const examples: HelperExamples = {
       assert: () => {
         const result = relativeURLToAbsolute('/api/data', 'https://example.com');
         if (result !== 'https://example.com/api/data') throw new Error(`Expected https://example.com/api/data, got: ${result}`);
+      },
+    },
+    {
+      title: 'Resolve a link found on a page',
+      description: 'A path without a leading slash is next to the page, and `..` goes one folder up.',
+      code: `relativeURLToAbsolute('../img/logo.svg', 'https://example.com/docs/intro.html')
+// => 'https://example.com/img/logo.svg'`,
+      assert: () => {
+        const result = relativeURLToAbsolute('../img/logo.svg', 'https://example.com/docs/intro.html');
+        if (result !== 'https://example.com/img/logo.svg') throw new Error(`Unexpected URL: ${result}`);
       },
     },
   ],

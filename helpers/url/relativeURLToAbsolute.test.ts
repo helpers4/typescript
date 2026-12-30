@@ -116,6 +116,41 @@ describe('relativeURLToAbsolute', () => {
         vi.unstubAllGlobals();
     });
 
+    test.each([
+        ["x", "https://a.b/c/page.html", "https://a.b/c/x"],
+        ["x/y", "https://a.b/c/", "https://a.b/c/x/y"],
+        ["./x", "https://a.b/c/page.html", "https://a.b/c/x"],
+        ["../x", "https://a.b/c/d/page.html", "https://a.b/c/x"],
+        ["../../../x", "https://a.b/c/page.html", "https://a.b/x"],
+        ["..", "https://a.b/c/d/page.html", "https://a.b/c/"],
+        [".", "https://a.b/c/page.html", "https://a.b/c/"],
+        ["x/", "https://a.b/c/page.html", "https://a.b/c/x/"],
+        ["/x", "https://a.b/c/page.html", "https://a.b/x"],
+        ["?q=/../a//b", "https://a.b/c/page.html?p=1#top", "https://a.b/c/page.html?q=/../a//b"],
+        ["#s", "https://a.b/c/page.html?p=1#top", "https://a.b/c/page.html?p=1#s"],
+        ["", "https://a.b/c/page.html?p=1#top", "https://a.b/c/page.html?p=1"],
+        ["x?q#s", "https://a.b/c/page.html?p=1", "https://a.b/c/x?q#s"],
+        ["x", "https://a.b?p=/1/2", "https://a.b/x"],
+    ])("should resolve %j on %j like a browser", (url, base, expected) => {
+        expect(relativeURLToAbsolute(url, base)).toBe(expected);
+    });
+
+    test("should return a complete http(s) URL as it is", () => {
+        expect(relativeURLToAbsolute("HTTPS://other.test/x", "https://a.b/c")).toBe("HTTPS://other.test/x");
+        expect(relativeURLToAbsolute("http://other.test", "https://a.b/c")).toBe("http://other.test");
+    });
+
+    test("should stay on the site of the base for anything else", () => {
+        expect(relativeURLToAbsolute("//evil.test/x", "https://a.b/c")).toBe("https://a.b/evil.test/x");
+        expect(relativeURLToAbsolute("x//evil.test", "https://a.b/c")).toBe("https://a.b/x/evil.test");
+        expect(relativeURLToAbsolute("xhttps://evil.test", "https://a.b/c")).toBe("https://a.b/xhttps:/evil.test");
+    });
+
+    test("should resolve on a base that is only a path", () => {
+        expect(relativeURLToAbsolute("x", "/c/page.html")).toBe("/c/x");
+        expect(relativeURLToAbsolute("x", "page.html")).toBe("/x");
+    });
+
     test("should prefer the given base over the document", () => {
         global.document = { ...document, baseURI: "https://www.document.baseURI.com" };
         expect(relativeURLToAbsolute("/x", "https://other.test")).toBe("https://other.test/x");
