@@ -6,6 +6,7 @@
 
 import { onAbort } from '../_shared/_onAbort';
 import type { AbortSignalLike } from '../type/AbortSignalLike';
+import { createModuleWorker } from './createModuleWorker';
 
 /**
  * Options of {@link requestWorker}.
@@ -33,13 +34,13 @@ export type WorkerReply<Result, Progress = never> =
 /**
  * Runs one job in a module worker: starts it, posts the request, relays its progress, resolves
  * with its result and ends it, whatever the outcome (result, error, `error` event or abort).
- * The worker answers with {@link WorkerReply} messages; a result can carry transferables by
- * posting them as `postMessage(reply, transferList)`.
+ * The worker answers with {@link WorkerReply} messages, which {@link answerWorkerRequests} writes for
+ * you; by hand, a result can carry transferables with `postMessage(reply, transferList)`.
  *
  * Outside a browser (no `Worker`), a URL or a string rejects with a `TypeError`; a factory is
  * called as it is.
  *
- * @param worker - The worker's URL, or a function that creates it (needed for bundlers, which only
+ * @param worker - The worker's URL, which can be on another origin (see {@link createModuleWorker}), or a function that creates it (needed for bundlers, which only
  *   see `new Worker(new URL('./job.js', import.meta.url), { type: 'module' })` written in place)
  * @param request - The message to post
  * @param options - Transferables, progress and cancellation — see {@link RequestWorkerOptions}
@@ -63,7 +64,7 @@ export function requestWorker<Request, Result, Progress = never>(
       reject(new TypeError('requestWorker needs a browser (no Worker constructor)'));
       return;
     }
-    const instance = typeof worker === 'function' ? worker() : new globalThis.Worker(worker, { type: 'module' });
+    const instance = typeof worker === 'function' ? worker() : createModuleWorker(worker);
     let stopListening: (() => void) | undefined;
     function finish(settle: () => void): void {
       stopListening?.();
