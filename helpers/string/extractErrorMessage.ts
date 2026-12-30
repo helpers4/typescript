@@ -12,6 +12,21 @@
 import { isPlainObject } from '../guard/isPlainObject';
 
 /**
+ * Options of {@link extractErrorMessage}.
+ * @since next
+ */
+export interface ExtractErrorMessageOptions {
+    /**
+     * Whether the message of an `Error` starts with its name, as `String(error)` writes it
+     * (`'TypeError: x is not a function'`). Defaults to `true`. With `false`, only an `Error`
+     * without a message gives its name.
+     */
+    withName?: boolean;
+    /** What to return when no message is found: `true` for the error as JSON, or a text. */
+    fallback?: boolean | string;
+}
+
+/**
  * Convert an error to a readable message.
  *
  * @param error an error
@@ -35,11 +50,30 @@ export function extractErrorMessage(error?: unknown, stringify?: boolean | strin
  * Convert an error to a readable message.
  *
  * @param error an error
- * @param stringify stringifies the error if no extractable message is found
+ * @param options whether to keep the name of an `Error`, and what to return when no message is
+ *   found, see {@link ExtractErrorMessageOptions}
+ * @returns a readable message, or else the fallback, `undefined` without one
+ * @example
+ * extractErrorMessage(new TypeError('not a number')) // => 'TypeError: not a number'
+ * extractErrorMessage(new TypeError('not a number'), { withName: false }) // => 'not a number'
+ * extractErrorMessage({}, { fallback: 'Unknown error' }) // => 'Unknown error'
+ * @since next
+ */
+export function extractErrorMessage(error: unknown, options: ExtractErrorMessageOptions & { fallback: true | string }): string;
+export function extractErrorMessage(error: unknown, options: ExtractErrorMessageOptions): string | undefined;
+
+/**
+ * Convert an error to a readable message.
+ *
+ * @param error an error
+ * @param stringifyOrOptions stringifies the error if no extractable message is found, or the options
  * @returns a readable message or a stringified error if stringify is true, otherwise undefined
  * @since 1.0.0
  */
-export function extractErrorMessage(error?: unknown, stringify?: boolean | string): string | undefined {
+export function extractErrorMessage(error?: unknown, stringifyOrOptions?: boolean | string | ExtractErrorMessageOptions): string | undefined {
+    const options = typeof stringifyOrOptions === "object" ? stringifyOrOptions : { fallback: stringifyOrOptions };
+    const stringify = options.fallback;
+
     // Create a control return
     const controlReturn: (message: string | undefined) => string | undefined =
         stringify === true
@@ -60,7 +94,7 @@ export function extractErrorMessage(error?: unknown, stringify?: boolean | strin
 
     // Handle Error instances early (before isObject check)
     if (error instanceof Error) {
-        return String(error);
+        return options.withName === false ? error.message || error.name : String(error);
     }
 
     // Pre-requisite: an object
@@ -72,7 +106,7 @@ export function extractErrorMessage(error?: unknown, stringify?: boolean | strin
 
     // Handle nested errors
     if ("error" in errObj) {
-        return extractErrorMessage(errObj.error, stringify);
+        return extractErrorMessage(errObj.error, options);
     }
 
     // Handle Keycloak specific errors
