@@ -65,6 +65,14 @@ describe('requestWorker', () => {
     expect(FakeWorker.last.posted[0]!.transfer).toEqual([]);
   });
 
+  it('starts a worker of another origin from a script of the page', async () => {
+    vi.stubGlobal('Worker', FakeWorker);
+    const promise = requestWorker('https://cdn.test/job.js', 'go');
+    expect(String(FakeWorker.last.url)).toMatch(/^blob:/);
+    FakeWorker.last.reply({ type: 'result', value: 1 });
+    expect(await promise).toBe(1);
+  });
+
   it('uses a factory as it is, even without a Worker global', async () => {
     vi.stubGlobal('Worker', undefined);
     const fake = new FakeWorker();
